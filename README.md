@@ -1,17 +1,17 @@
 # HiTSeG: A Hierarchical framework for Training-free Semantic Grounding of complex instructions
 
 **HiTSeG** is a Hierarchical Vision-Language-Action framework consisting of a training-free reasoning module containing a high-capacity vision-language model (VLM) and an action module containing a smaller action generator
-network conditioned on language and vision. HiTSeG was developed for superior performance in semantically complex tasks, such as those involving duplicate objects, i.e., visually indistinguishable objects disambiguated only by spatial language. In this repository we instantiate HiTSeg with GPT-4.1 as the VLM, accessed via API, and OpenVLA (https://github.com/openvla/openvla) as the action generator. Semantic-SAM (https://github.com/UX-Decoder/Semantic-SAM) and a realtime fork of SAM2 (https://github.com/Gy920/segment-anything-2-real-time.git) are used for generating and tracking segmetnation masks, which are used to highlight the relevant object instance among duplicates. Follow the installation instructions below to install these modules.
+network conditioned on language and vision. HiTSeG was developed for superior performance in semantically complex tasks, such as those involving duplicate objects, i.e., visually indistinguishable objects disambiguated only by spatial language. In this repository we instantiate HiTSeg with GPT-4.1 as the VLM, accessed via API, and OpenVLA (https://github.com/openvla/openvla) as the action generator. Semantic-SAM (https://github.com/UX-Decoder/Semantic-SAM) and a realtime fork of SAM2 (https://github.com/Gy920/segment-anything-2-real-time.git) are used for generating and tracking segmentation masks, which are used to highlight the relevant object instance among duplicates. Follow the installation instructions at the end of the page to install these modules.
 
-A brief description of the code (thirdparty modules must additionall be installed as specified at the end of the page):  
-**input_augmentor.py** - Generates masks using GPT-4.1, Semantic-SAM and mask filters. Assumes you have set a valid OPENAI_API_KEY environment variable.  
+A brief description of the code (third-party modules must additionally be installed as specified at the end of the page):  
+**input_augmentor.py** - Generates masks using GPT-4.1, Semantic-SAM and mask filters. The code assumes you have set a valid OPENAI_API_KEY environment variable.  
 **helper_scripts.py** - Defines the mask filters, how to apply the masking or numeric labels to images, how to query GPT for the relevant masks.  
 **run_SemSAM.py** - Accesses SemanticSAM, after it has been installed according to the instructions below.  
 **run_libero_eval.py** - Adapted from https://github.com/openvla/openvla/blob/main/experiments/robot/libero/run_libero_eval.py with modifications so that our input augmetor applies masks to the inputs. This code performs Evaluation rollouts on OpenVLA models in the LIBERO benchmark.  
-**generate_masked_dataset.py** - Generates a masked version of the raw libero datasets (.h5 files). The raw files are obtained as specified on the OpenVLA site.  
+**generate_masked_dataset.py** - Generates a masked version of the raw libero datasets (.h5 files). The raw files for LIBERO are obtained as specified on the OpenVLA site.  
 **generate_masked_libero.py** - Uses our input augmentor to add masked images to a dataset, assuming that the dataset is a .npy file containing dictionaries where each time step corresponds to a dictionary, and each dictionary contains at least the keys "image" and "language_instruction".  
 
-Both the raw LIBERO files (.h5) and our raw duplicate ojbect dataset files (.npy) need to be converted to RLDS for training with OpenVLA, as specified on the OpenVLA site.  
+Both the raw LIBERO files (.h5) and our raw duplicate object dataset files (.npy) need to be converted to RLDS for training with OpenVLA, as specified on the OpenVLA site.
 
 To run inference with a realworld robot, the key operations would look like this:
 
