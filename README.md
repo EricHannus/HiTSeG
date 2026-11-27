@@ -8,10 +8,10 @@ A brief description of the code (third-party modules must additionally be instal
 **helper_scripts.py** - Defines the mask filters, how to apply the masking or numeric labels to images, how to query GPT for the relevant masks.  
 **run_SemSAM.py** - Accesses SemanticSAM, after it has been installed according to the instructions below.  
 **run_libero_eval.py** - Adapted from https://github.com/openvla/openvla/blob/main/experiments/robot/libero/run_libero_eval.py with modifications so that our input augmetor applies masks to the inputs. This code performs Evaluation rollouts on OpenVLA models in the LIBERO benchmark.  
-**generate_masked_dataset.py** - Generates a masked version of the raw libero datasets (.h5 files). The raw files for LIBERO are obtained as specified on the OpenVLA site.  
-**generate_masked_libero.py** - Uses our input augmentor to add masked images to a dataset, assuming that the dataset is a .npy file containing dictionaries where each time step corresponds to a dictionary, and each dictionary contains at least the keys "image" and "language_instruction".  
+**generate_masked_dataset.py** - Generates a masked version of the raw libero datasets (.h5 files). 
+**generate_masked_libero.py** - Uses our input augmentor to add masked images to a dataset, assuming that the dataset is a .npy file containing dictionaries where each time step corresponds to a dictionary, and each dictionary contains at least the keys "image" and "language_instruction". 
 
-Both the raw LIBERO files (.h5) and our raw duplicate object dataset files (.npy) need to be converted to RLDS for training with OpenVLA, as specified on the OpenVLA site.
+Both the raw LIBERO files (.h5) and our raw duplicate object dataset files (.npy) need to be converted to RLDS for training with OpenVLA, as specified on the OpenVLA site. The raw files for LIBERO are obtained as specified on the OpenVLA site, and our custom dataset designed for experimentation with duplicate objects can be found here: https://zenodo.org/records/24468079.
 
 To run inference with a realworld robot, the key operations would look like this:
 
